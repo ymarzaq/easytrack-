@@ -1,0 +1,42 @@
+{
+  "name": "easytrack-center",
+  "version": "1.0.0",
+  "description": "Easy Track Center",
+  "author": "Easy Track",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.easytrack.center",
+    "productName": "Easy Track Center",
+    "files": [
+      "main.js",
+      "index.html",
+      "build/icon.png"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "EasyTrack-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "EasyTrack-Portable-${version}.${ext}"
+    }
+  }
+}
